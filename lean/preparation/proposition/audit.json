@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An edgeless selected set has common degree zero. A disconnected selection is regular whenever its vertices share one common degree across components.",
+      "clause": "graph-and-induced-regularity",
+      "conclusion": "All selected vertices have the same degree within S. Taking all original adjacencies between selected vertices enforces that the subgraph is induced.",
+      "definitions": "SimpleGraph on Fin n gives a finite loopless undirected graph with n vertices. Filtering S by adjacency counts precisely the neighbors of a vertex in the subgraph induced by S.",
+      "dependencies": "Mathlib supplies SimpleGraph, Fin and Finset. The regularity condition uses the original adjacency relation and counts filtered vertices by Finset.card.",
+      "hypotheses": "Every finite, simple, undirected graph of order n has a labelling by Fin n. Relabelling preserves induced adjacency and the witness sizes and degrees.",
+      "nonvacuity": "For positive n a singleton has induced degree zero. The edgeless graph on Fin n also exists at every n, so the universal graph domain is inhabited.",
+      "quantifiers": "For every graph on n vertices the witness set S may depend on the graph. Its common degree d may depend on S and must work for each vertex of that set.",
+      "scope_and_credit": "The graph convention is stated in Dyson and McKay v3, section 1, page 1. The degree condition specifies the usual meaning of regular induced subgraph in that definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each guaranteed k is at most n by the cardinality of any witness in the edgeless host graph. Order zero is admitted by the empty set, and order one is admitted whenever n is positive.",
+      "clause": "regular-guarantee",
+      "conclusion": "Restricting any n-vertex graph to the paper’s threshold order for a regular induced subgraph of order at least k preserves induced witnesses. Conversely a universal guarantee at n implies that the least such order is at most n.",
+      "definitions": "The set for regularGuarantee contains a natural k exactly when each graph has a vertex set S of cardinality at least k on which the induced degrees are all equal.",
+      "dependencies": "This definition uses the graph and induced degree clause plus the natural supremum of a bounded nonempty set. An induced subgraph of an induced restriction is induced in the original host graph.",
+      "hypotheses": "On the source domain n is positive, and the host graphs range over all simple undirected graphs. The witness only needs the lower bound k on its order.",
+      "nonvacuity": "The candidate set has a maximum because it contains zero and is bounded by n. On positive n the singleton witness gives a positive maximum.",
+      "quantifiers": "At fixed n and k, every graph of order n must admit some regular induced witness of order at least k. The outer supremum then gives the greatest universal k.",
+      "scope_and_credit": "This is f(n) from the inverse of the at-least-order threshold in section 1, page 1. The same section attributes the inverse functions to Erdős, Fajtlowicz and Staton.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set is homogeneous and the singleton is homogeneous in every positive-order host graph. A selected set cannot exceed the host order n.",
+      "clause": "homogeneous-guarantee",
+      "conclusion": "The natural supremum yields the largest k guaranteed for all n-vertex graphs. A chosen set can satisfy the clique condition or the independence condition.",
+      "definitions": "A clique requires adjacency for every distinct selected pair. An independent set requires no adjacency between selected vertices, including the diagonal, which is loopless.",
+      "dependencies": "The equivalence uses pairwise adjacency, pairwise nonadjacency and the behaviour of homogeneous sets under taking subsets. These conditions use only Mathlib graph and finset data.",
+      "hypotheses": "The host graphs are all finite simple undirected graphs of order n. The chosen set has cardinality exactly k, and a subset of a larger homogeneous set stays homogeneous.",
+      "nonvacuity": "The guarantee set contains zero and is bounded by n, so its supremum is attained. The singleton gives t(n) at least one at every paper-domain n.",
+      "quantifiers": "For each k and every graph on n vertices there must be some k-element vertex set which is a clique or an independent set. The kind of set can vary from graph to graph.",
+      "scope_and_credit": "This is the universal-graph description of the paper’s t(n) in section 1, pages 1 and 2, attributed there with f(n) to Erdős, Fajtlowicz and Staton.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "R(1,1) equals one. Thus the maximum over positive k for positive n stays the same after adjoining order zero, which the Lean predicate admits.",
+      "clause": "diagonal-ramsey-threshold",
+      "conclusion": "If the threshold is at most n, restriction to a vertex subset of the threshold order gives the witness. If every n-vertex host has a witness, minimality gives the threshold at most n.",
+      "definitions": "The diagonal Ramsey number is the least positive host order forcing a k-clique or a k-element independent set. The Lean set expresses that forcing property directly.",
+      "dependencies": "Section 1 identifies the diagonal number and invokes Ramsey’s theorem. The threshold equivalence explains the Lean definition, which evaluates the forcing property directly.",
+      "hypotheses": "The paper uses positive n and positive k. When n reaches the least forcing order, every larger host has an induced subgraph of that order.",
+      "nonvacuity": "The threshold exists by Ramsey’s theorem and is at least k. The positive candidate set contains one and is bounded by n on the paper’s domain.",
+      "quantifiers": "For each positive k, the Ramsey condition R(k,k) at most n is equivalent to a k-element homogeneous set existing in every n-vertex host graph.",
+      "scope_and_credit": "The formula t(n) equals the maximum over thresholds R(k,k) at most n is given across pages 1 and 2 of Dyson and McKay v3 in their account of the earlier authors’ definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The threshold bound includes n equal to N and excludes n equal to zero. The case B equal to zero asks for f(n) at least t(n), consistent with homogeneous sets being regular.",
+      "clause": "eventual-gap",
+      "conclusion": "The affirmative statement is that f(n) exceeds or equals t(n) plus B throughout a tail for every fixed B. Larger margins also yield the formulation with strict lower bounds.",
+      "definitions": "The two guarantees have their regular and homogeneous meanings from the preceding clauses. Adding B to t(n) represents the lower bound B on the integer gap f(n) minus t(n).",
+      "dependencies": "The conclusion uses the two bounded natural maxima and natural addition and order. It expresses the comparison without any truncated subtraction or choice of topology in Lean.",
+      "hypotheses": "The only restriction on n is the tail bound n at least N with N at least one. B is any natural including zero. Natural margins are cofinal among real bounds for positive divergence.",
+      "nonvacuity": "Every positive N has infinitely many eligible n, starting at N. Allowing all B imposes an unbounded collection of lower bounds on the eventual gap.",
+      "quantifiers": "For each natural margin B the proposition chooses a positive integer N depending on B. Every n at least N must satisfy the same inequality for that B.",
+      "scope_and_credit": "This is the affirmative proposition for Q2 on page 2. Dyson and McKay attribute Q2 to Erdős, Fajtlowicz and Staton through references [6–8] and explicitly record it as open in v3.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1bac26ab4f8d41124e39139fabc675b4cb08611776bdd0f25d31992eeab8d464",
+  "repository": "lean4human/L4H-20261210-065346-F641-DysonMcKayQ2RegularInducedRamseyGap",
+  "reviewer_operation": "site-review-btu6q_QxQ0L_oj1Lo00MgMQKg8RqvgPBAE1NFzi4lcQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README gives the graph and degree assumptions, the at-least-order regular guarantee, the homogeneous guarantee, its diagonal Ramsey description, and the full Q2 limit with its eventual quantifiers. Each clause is anchored in the frozen README and the Lean bytes. Section 1 of the v3 paper gives both threshold definitions and labels Q2 explicitly. Relabelling and restriction to induced subgraphs identify the guarantees at all positive orders. The Lean conclusion retains the entire eventual inequality with the same direction and no further restriction on graphs or orders.",
+  "source_digest": "d7852f775c7b17e20d4d730b0897f7fc96c28b718abc7611c23298f5b5e126a8",
+  "target_id": "proposition"
+}

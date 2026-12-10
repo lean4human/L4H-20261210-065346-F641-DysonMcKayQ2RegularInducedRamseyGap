@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "All graphs are finite, simple and undirected. A regular induced subgraph is obtained by taking a vertex subset and all edges between its vertices, with all those vertices having the same degree in the induced graph. The common degree may be zero, and the induced subgraph may be disconnected.",
+      "id": "graph-and-induced-regularity",
+      "lean_fragment": "∀ G : SimpleGraph (Fin n),\n    ∃ S : Finset (Fin n), k ≤ S.card ∧\n      ∃ d : ℕ, ∀ v ∈ S, (S.filter fun w => G.Adj v w).card = d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $n$, let $f(n)$ be the largest integer $k$ such that every graph on $n$ vertices contains a regular induced subgraph on at least $k$ vertices.",
+      "id": "regular-guarantee",
+      "lean_fragment": "noncomputable def DysonMcKayQ2.regularGuarantee (n : ℕ) : ℕ :=\n  sSup { k : ℕ | ∀ G : SimpleGraph (Fin n),\n    ∃ S : Finset (Fin n), k ≤ S.card ∧\n      ∃ d : ℕ, ∀ v ∈ S, (S.filter fun w => G.Adj v w).card = d }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $t(n)$ be the largest integer $k$ such that every graph on $n$ vertices contains a clique or independent set of size $k$.",
+      "id": "homogeneous-guarantee",
+      "lean_fragment": "noncomputable def DysonMcKayQ2.homogeneousGuarantee (n : ℕ) : ℕ :=\n  sSup { k : ℕ | ∀ G : SimpleGraph (Fin n),\n    ∃ S : Finset (Fin n), S.card = k ∧\n      ((∀ v ∈ S, ∀ w ∈ S, v ≠ w → G.Adj v w) ∨\n        (∀ v ∈ S, ∀ w ∈ S, ¬ G.Adj v w)) }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, $t(n)=\\max\\{k\\ge 1 : R(k,k)\\le n\\}$, where $R(k,k)$ is the diagonal Ramsey number.",
+      "id": "diagonal-ramsey-threshold",
+      "lean_fragment": "sSup { k : ℕ | ∀ G : SimpleGraph (Fin n),\n    ∃ S : Finset (Fin n), S.card = k ∧\n      ((∀ v ∈ S, ∀ w ∈ S, v ≠ w → G.Adj v w) ∨\n        (∀ v ∈ S, ∀ w ∈ S, ¬ G.Adj v w)) }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does $f(n)-t(n)\\to+\\infty$ as $n\\to\\infty$? That is, for every nonnegative integer $B$, does there exist a positive integer $N$ such that $t(n)+B\\le f(n)$ for every integer $n\\ge N$?",
+      "id": "eventual-gap",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ B : ℕ, ∃ N : ℕ, 1 ≤ N ∧\n    ∀ n : ℕ, N ≤ n →\n      DysonMcKayQ2.homogeneousGuarantee n + B ≤ DysonMcKayQ2.regularGuarantee n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2d37ed715bc43bb2718ab52d1340644a1e7d1227",
+  "reading": {
+    "en": {
+      "contribution": "The formalization ranges over all simple graphs on Fin n and expresses positive divergence through a natural margin and a positive threshold for all subsequent orders.",
+      "credit": "Dyson and McKay, arXiv:2604.08215v3, section 1, credit Erdős, Fajtlowicz and Staton for the question through references [6–8]. The arXiv version stamp is 13 August 2026.",
+      "motivation": "Cliques and independent sets are regular induced subgraphs. Q2 asks whether permitting all regular induced subgraphs ultimately raises the guaranteed order by every fixed margin.",
+      "statement": "For each positive integer $n$, let $f(n)$ be the largest integer $k$ such that every graph on $n$ vertices contains a regular induced subgraph on at least $k$ vertices. Let $t(n)$ be the largest integer $k$ such that every graph on $n$ vertices contains a clique or independent set of size $k$. Equivalently, $t(n)=\\max\\{k\\ge 1 : R(k,k)\\le n\\}$, where $R(k,k)$ is the diagonal Ramsey number.\n\nDoes $f(n)-t(n)\\to+\\infty$ as $n\\to\\infty$? That is, for every nonnegative integer $B$, does there exist a positive integer $N$ such that $t(n)+B\\le f(n)$ for every integer $n\\ge N$?",
+      "title": "Regular induced subgraphs versus homogeneous sets (Dyson–McKay, Q2)"
+    },
+    "zh": {
+      "contribution": "形式化遍历顶点集为 Fin n 的所有简单图，以任意自然数差值、正整数阈值和阈值后的所有阶数来表达发散到正无穷。",
+      "credit": "Dyson 与 McKay 在 arXiv:2604.08215v3 第 1 节引用文献 [6–8]，将此问题归于 Erdős、Fajtlowicz 与 Staton。arXiv 第三版的版本戳为 2026 年 8 月 13 日。",
+      "motivation": "团与独立集都是正则诱导子图。Q2 问允许任意正则诱导子图时，保证阶数最终能否比团或独立集的保证阶数至少多出任意给定的量。",
+      "statement": "对每个正整数 $n$，令 $f(n)$ 为满足下述条件的最大整数 $k$：每个有 $n$ 个顶点的图都含有一个至少有 $k$ 个顶点的正则诱导子图。令 $t(n)$ 为满足下述条件的最大整数 $k$：每个有 $n$ 个顶点的图都含有一个由 $k$ 个顶点组成的团或独立集。等价地，$t(n)=\\max\\{k\\ge 1 : R(k,k)\\le n\\}$，其中 $R(k,k)$ 是对角拉姆齐数。\n\n当 $n\\to\\infty$ 时，是否有 $f(n)-t(n)\\to+\\infty$？也就是说，对每个非负整数 $B$，是否存在正整数 $N$，使每个满足 $n\\ge N$ 的整数 $n$ 都有 $t(n)+B\\le f(n)$？",
+      "title": "正则诱导子图与团或独立集的保证规模之差（Dyson–McKay，Q2）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-065346-F641-DysonMcKayQ2RegularInducedRamseyGap",
+  "review_scope": {
+    "boundary_cases": "Both Lean guarantees admit zero and are bounded by n. For n at least one the singleton gives order one. The target allows B equal to zero and includes n equal to the positive threshold.",
+    "correspondence": {
+      "conclusion": "For every nonnegative integer margin B there is a positive threshold N such that for all n at least N the homogeneous guarantee plus B is at most the regular guarantee.",
+      "correspondence": "Transporting the graph along a vertex labelling preserves the witnesses. Each natural supremum is the maximum universal order, and the additive inequality is the lower bound on the gap.",
+      "definitions": "The paper defines f(n) and t(n) by inverting the at-least-order induced regular and diagonal Ramsey thresholds. The target uses the equivalent universal guarantees on Fin n.",
+      "hypotheses": "For positive host orders the graph domain consists of all finite undirected simple graphs. Induced regular subgraphs may have degree zero and may be disconnected.",
+      "reviewer": "site-review-btu6q_QxQ0L_oj1Lo00MgMQKg8RqvgPBAE1NFzi4lcQ",
+      "scope": "The frozen target is the affirmative proposition of Q2 in section 1. The same paragraph names Q1 as a sufficient condition. The separate cycle–clique assertion concerns prime exact orders in a restricted host class.",
+      "source_statement": "Dyson and McKay v3, section 1, page 2, asks in Q2 whether the difference f(n) minus t(n) tends to positive infinity. The definitions begin at the foot of page 1."
+    },
+    "dependencies": "The target imports Mathlib for graphs, finsets and natural order. The paper’s threshold interpretation follows from taking induced restrictions and the defining minimality of the thresholds.",
+    "domains": "All sizes, degrees, margins and thresholds use natural numbers. The threshold and the paper’s host orders are positive, and sources and witnesses use finite undirected simple graphs.",
+    "nonvacuity": "The host graph type contains the edgeless graph for all n and the witness sets are nonempty collections of possible orders. Every threshold is followed by infinitely many eligible graph orders.",
+    "preparer": "site-publication-2d37ed715bc43bb2718ab52d1340644a1e7d1227",
+    "reviewer": "site-review-btu6q_QxQ0L_oj1Lo00MgMQKg8RqvgPBAE1NFzi4lcQ",
+    "source_sha256": "d7852f775c7b17e20d4d730b0897f7fc96c28b718abc7611c23298f5b5e126a8",
+    "target_digest": "843d9c686ce013311c6fb8c13adb32f7db3e592111d84570375517f64b372b2c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "S. Fajtlowicz",
+      "W. Staton"
+    ],
+    "locator": "§1, Question Q2 at the top of p. 2 (PDF p. 2), asks whether $f(n)-t(n)\\to\\infty$. The definitions of $f(n)$ and $t(n)$ appear at the end of p. 1, with $R(k,k)$ identified as the diagonal Ramsey number at the start of p. 2.",
+    "path": "README.md",
+    "prior_credit": "Dyson and McKay attribute the question to Paul Erdős, S. Fajtlowicz and W. Staton and cite references [6–8]. The sentence immediately after Q2 records it as open in arXiv v3.",
+    "revision": "2d37ed715bc43bb2718ab52d1340644a1e7d1227",
+    "sha256": "d7852f775c7b17e20d4d730b0897f7fc96c28b718abc7611c23298f5b5e126a8"
+  },
+  "source_digest": "d7852f775c7b17e20d4d730b0897f7fc96c28b718abc7611c23298f5b5e126a8",
+  "sources": {
+    "README.md": {
+      "sha256": "d7852f775c7b17e20d4d730b0897f7fc96c28b718abc7611c23298f5b5e126a8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Classical in\n/-- The largest order guaranteed for a regular induced subgraph on an arbitrary n-vertex graph. -/\nnoncomputable def DysonMcKayQ2.regularGuarantee (n : ℕ) : ℕ :=\n  sSup { k : ℕ | ∀ G : SimpleGraph (Fin n),\n    ∃ S : Finset (Fin n), k ≤ S.card ∧\n      ∃ d : ℕ, ∀ v ∈ S, (S.filter fun w => G.Adj v w).card = d }\n\n/-- The largest order guaranteed for a clique or an independent set on an arbitrary n-vertex graph. -/\nnoncomputable def DysonMcKayQ2.homogeneousGuarantee (n : ℕ) : ℕ :=\n  sSup { k : ℕ | ∀ G : SimpleGraph (Fin n),\n    ∃ S : Finset (Fin n), S.card = k ∧\n      ((∀ v ∈ S, ∀ w ∈ S, v ≠ w → G.Adj v w) ∨\n        (∀ v ∈ S, ∀ w ∈ S, ¬ G.Adj v w)) }\n\ndef wishpool_target_prop : Prop :=\n  ∀ B : ℕ, ∃ N : ℕ, 1 ≤ N ∧\n    ∀ n : ℕ, N ≤ n →\n      DysonMcKayQ2.homogeneousGuarantee n + B ≤ DysonMcKayQ2.regularGuarantee n\n",
+    "state": "preparing",
+    "target_digest": "843d9c686ce013311c6fb8c13adb32f7db3e592111d84570375517f64b372b2c"
+  },
+  "target_id": "proposition"
+}
