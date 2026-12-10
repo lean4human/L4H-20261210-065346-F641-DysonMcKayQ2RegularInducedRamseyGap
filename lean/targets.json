@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-065346-F641-DysonMcKayQ2RegularInducedRamseyGap",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $f(n)$ be the largest integer $k$ such that every graph on $n$ vertices contains a regular induced subgraph on at least $k$ vertices. Let $t(n)$ be the largest integer $k$ such that every graph on $n$ vertices contains a clique or independent set of size $k$. Equivalently, $t(n)=\\max\\{k\\ge 1 : R(k,k)\\le n\\}$, where $R(k,k)$ is the diagonal Ramsey number.\n\nDoes $f(n)-t(n)\\to+\\infty$ as $n\\to\\infty$? That is, for every nonnegative integer $B$, does there exist a positive integer $N$ such that $t(n)+B\\le f(n)$ for every integer $n\\ge N$?",
+          "title": "Regular induced subgraphs versus homogeneous sets (Dyson–McKay, Q2)",
+          "value": "An affirmative answer would show that allowing arbitrary regular induced subgraphs eventually improves the guaranteed order over cliques and independent sets by every fixed amount."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令 $f(n)$ 为满足下述条件的最大整数 $k$：每个有 $n$ 个顶点的图都含有一个至少有 $k$ 个顶点的正则诱导子图。令 $t(n)$ 为满足下述条件的最大整数 $k$：每个有 $n$ 个顶点的图都含有一个由 $k$ 个顶点组成的团或独立集。等价地，$t(n)=\\max\\{k\\ge 1 : R(k,k)\\le n\\}$，其中 $R(k,k)$ 是对角拉姆齐数。\n\n当 $n\\to\\infty$ 时，是否有 $f(n)-t(n)\\to+\\infty$？也就是说，对每个非负整数 $B$，是否存在正整数 $N$，使每个满足 $n\\ge N$ 的整数 $n$ 都有 $t(n)+B\\le f(n)$？",
+          "title": "正则诱导子图与团或独立集的保证规模之差（Dyson–McKay，Q2）",
+          "value": "若答案为肯定，则允许任意正则诱导子图所得到的阶数保证最终会比团或独立集的阶数保证多出任意给定的常数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "S. Fajtlowicz",
+          "W. Staton"
+        ],
+        "locator": "§1, Question Q2 at the top of p. 2 (PDF p. 2), asks whether $f(n)-t(n)\\to\\infty$. The definitions of $f(n)$ and $t(n)$ appear at the end of p. 1, with $R(k,k)$ identified as the diagonal Ramsey number at the start of p. 2.",
+        "path": "README.md",
+        "prior_credit": "Dyson and McKay attribute the question to Paul Erdős, S. Fajtlowicz and W. Staton and cite references [6–8]. The sentence immediately after Q2 records it as open in arXiv v3.",
+        "revision": "2d37ed715bc43bb2718ab52d1340644a1e7d1227",
+        "sha256": "d7852f775c7b17e20d4d730b0897f7fc96c28b718abc7611c23298f5b5e126a8"
+      },
+      "state": "preparing",
+      "target_digest": "843d9c686ce013311c6fb8c13adb32f7db3e592111d84570375517f64b372b2c"
+    }
+  }
 }
