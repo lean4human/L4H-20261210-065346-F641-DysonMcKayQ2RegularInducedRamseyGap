@@ -24,6 +24,30 @@
           "value": "若答案为肯定，则允许任意正则诱导子图所得到的阶数保证最终会比团或独立集的阶数保证多出任意给定的常数。"
         }
       },
+      "review": {
+        "boundary_cases": "Both Lean guarantees admit zero and are bounded by n. For n at least one the singleton gives order one. The target allows B equal to zero and includes n equal to the positive threshold.",
+        "correspondence": {
+          "conclusion": "For every nonnegative integer margin B there is a positive threshold N such that for all n at least N the homogeneous guarantee plus B is at most the regular guarantee.",
+          "correspondence": "Transporting the graph along a vertex labelling preserves the witnesses. Each natural supremum is the maximum universal order, and the additive inequality is the lower bound on the gap.",
+          "definitions": "The paper defines f(n) and t(n) by inverting the at-least-order induced regular and diagonal Ramsey thresholds. The target uses the equivalent universal guarantees on Fin n.",
+          "hypotheses": "For positive host orders the graph domain consists of all finite undirected simple graphs. Induced regular subgraphs may have degree zero and may be disconnected.",
+          "reviewer": "site-review-btu6q_QxQ0L_oj1Lo00MgMQKg8RqvgPBAE1NFzi4lcQ",
+          "scope": "The frozen target is the affirmative proposition of Q2 in section 1. The same paragraph names Q1 as a sufficient condition. The separate cycle–clique assertion concerns prime exact orders in a restricted host class.",
+          "source_statement": "Dyson and McKay v3, section 1, page 2, asks in Q2 whether the difference f(n) minus t(n) tends to positive infinity. The definitions begin at the foot of page 1."
+        },
+        "dependencies": "The target imports Mathlib for graphs, finsets and natural order. The paper’s threshold interpretation follows from taking induced restrictions and the defining minimality of the thresholds.",
+        "domains": "All sizes, degrees, margins and thresholds use natural numbers. The threshold and the paper’s host orders are positive, and sources and witnesses use finite undirected simple graphs.",
+        "evidence": {
+          "audit_sha256": "b0808d7398c0edc71acaffd7aaad4e87922296919b4d1104abd9ed4a381fe945",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1bac26ab4f8d41124e39139fabc675b4cb08611776bdd0f25d31992eeab8d464"
+        },
+        "nonvacuity": "The host graph type contains the edgeless graph for all n and the witness sets are nonempty collections of possible orders. Every threshold is followed by infinitely many eligible graph orders.",
+        "preparer": "site-publication-2d37ed715bc43bb2718ab52d1340644a1e7d1227",
+        "reviewer": "site-review-btu6q_QxQ0L_oj1Lo00MgMQKg8RqvgPBAE1NFzi4lcQ",
+        "source_sha256": "d7852f775c7b17e20d4d730b0897f7fc96c28b718abc7611c23298f5b5e126a8",
+        "target_digest": "843d9c686ce013311c6fb8c13adb32f7db3e592111d84570375517f64b372b2c"
+      },
       "source": {
         "authors": [
           "Paul Erdős",
@@ -36,7 +60,7 @@
         "revision": "2d37ed715bc43bb2718ab52d1340644a1e7d1227",
         "sha256": "d7852f775c7b17e20d4d730b0897f7fc96c28b718abc7611c23298f5b5e126a8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "843d9c686ce013311c6fb8c13adb32f7db3e592111d84570375517f64b372b2c"
     }
   }
